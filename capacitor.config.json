@@ -1,0 +1,9 @@
+{
+  "appId": "com.sufyan.fern",
+  "appName": "Fern",
+  "webDir": "www",
+  "server": {
+    "url": "https://fern.atabits.com",
+    "cleartext": false
+  }
+}
