@@ -1,0 +1,15 @@
+{
+  "name": "fern-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor Android wrapper for Fern (https://fern.atabits.com)",
+  "scripts": {
+    "add-android": "cap add android",
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
