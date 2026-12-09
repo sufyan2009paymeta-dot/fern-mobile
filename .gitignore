@@ -7,3 +7,7 @@ captures/
 .externalNativeBuild/
 .cxx/
 *.apk
+
+# Signing key: never commit it. The build restores it from repository secrets.
+fern-release.jks
+keystore.properties
