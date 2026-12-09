@@ -9,8 +9,6 @@ on:
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'gradle.properties'
-      - 'keystore.properties'
-      - 'fern-release.jks'
       - '.github/workflows/android.yml'
 
 permissions:
@@ -31,13 +29,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Let the layout width menu use its full range
-        continue-on-error: true
+      - name: Restore the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FERN_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSPHRASE: ${{ secrets.FERN_KEYSTORE_PASSPHRASE }}
         run: |
-          sed -i 's/coerceIn(360, 1000)/coerceIn(360, 1920)/' app/src/main/java/com/sufyan/fern/MainActivity.kt
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if ! git diff --quiet; then git add -A && git commit -m 'Let the layout width menu use its full range' && git push origin HEAD:main; fi
+          set -e
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > fern-release.jks
+          sha256sum fern-release.jks
+          printf 'storeFile=fern-release.jks\nstorePassword=%s\nkeyAlias=fern\nkeyPassword=%s\n' "$KEYSTORE_PASSPHRASE" "$KEYSTORE_PASSPHRASE" > keystore.properties
 
       - name: Build the APKs
         run: gradle --no-daemon --stacktrace assembleRelease assembleDebug
@@ -56,9 +56,9 @@ jobs:
       - name: Publish a release with the APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-4
-          name: Fern Android build 4
+          tag_name: build-5
+          name: Fern Android build 5
           body: |
-            Install fern-*.apk on the phone. Android will ask to allow installing from this source.
-            The APK is signed with the development key in this repo, so the Google sign-in SHA-1 is stable.
+            Signed with the app's new release key.
+            If an older build of Fern is installed, uninstall it first: Android refuses an update signed with a different key.
           files: 'fern-*.apk'
