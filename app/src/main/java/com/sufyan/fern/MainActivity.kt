@@ -491,7 +491,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun setFitWidth(width: Int) {
-        prefs.edit().putInt("fit_width", width.coerceIn(360, 1000)).apply()
+        prefs.edit().putInt("fit_width", width.coerceIn(360, 1920)).apply()
     }
 
     // ---------- JS bridge ----------
