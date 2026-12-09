@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fern_bg_dark">#14161A</color>
+    <color name="fern_bg_light">#F7F8F7</color>
+    <color name="fern_accent">#168454</color>
+    <color name="ic_launcher_background">#168454</color>
+</resources>
